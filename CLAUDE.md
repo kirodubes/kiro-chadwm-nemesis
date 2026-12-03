@@ -1,5 +1,17 @@
 # CLAUDE.md — kiro-chadwm
 
+**This is kiro-chadwm-nemesis, the testing twin of `~/KIRO/kiro-chadwm`** (cloned with full history from production `8d2ef92`,
+2026-12-03). Package `kiro-chadwm-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-chadwm-nemesis`, flow `flow-kiro-chadwm-nemesis`,
+nemesis_repo) provides/conflicts `kiro-chadwm`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-chadwm`). **Differs from production:** `usr/bin/exec-chadwm`: the inline "no folder → copy from skel" block is replaced by `kiro-seed-config .config/chadwm`
+  (kiro-system-files), with the old copy kept as the fallback when the helper is missing (plain Arch through ATT). Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-chadwm-nemesis`.
+
 ## Project overview
 
 See [README.md](./README.md) for the user-facing description of this repo.
