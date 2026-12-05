@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.05
+
+### What Changed
+- **The app menu highlights the selected entry** (Erik: amber). leftwm's launcher2 theme colours it with `@sa`,
+  which colors.rasi did not define: rofi warned on every start and drew no highlight.
+
+### Technical Details
+- colors.rasi: `sa: #ffb30033` (the existing `bga` amber). Checked on picard (labwc): amber block on the selected entry.
+
+### Files Modified
+- `etc/skel/.config/chadwm/rofi/colors.rasi`
+
 ## 2026.12.04
 
 ### What Changed
