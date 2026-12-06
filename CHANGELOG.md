@@ -10,6 +10,8 @@
 - **Middle-clicking the status text opens a terminal again, and so does rofi's run-in-terminal.** Both called `st`,
   which no package installs or builds, so nothing happened. They now open `alacritty`, the terminal kiro-chadwm
   already depends on and the one Super+Return opens.
+- **Super+1..9 switch workspaces on a QWERTY keyboard too.** chadwm only listened to the Belgian AZERTY keys, so on a US install (most users) Super+2 did nothing (desktop test, picard en_US, 2026-12-06). The QWERTY tag keys, the gap keys on Super+Ctrl(+Shift)+6..9 and view-all on Super+0 / Super+Shift+0 are on next to the AZERTY ones, as in ohmychadwm. keybindings.txt lists both.
+- Merged production: brightness keys with `-c backlight`.
 
 ### Technical Details
 - `light_up`/`light_down` in config.def.h, config.def-qwerty.h and config.def-azerty.h: `brightnessctl -c backlight set 5%+` / `5%-`. sxhkdrc: the same with `10%`.
@@ -18,6 +20,7 @@
 - brightnessctl changes the backlight through systemd-logind, so no setuid or udev rule is needed.
 - Existing users keep their own `~/.config` copy with `light` until they update it from skel.
 - `ClkStatusText` + `Button2` in config.def.h, config.def-qwerty.h and config.def-azerty.h: `SHCMD("alacritty")`. rofi `config.rasi`: `terminal: "alacritty";`. The bundled st source in `~/.config/chadwm/st/` stays for users who build it themselves.
+- dwm matches the unshifted keysym of a key: on AZERTY the digit row gives `& é " …`, so only the AZERTY lines fire there; on QWERTY the digits fire. Builds clean (`make`).
 
 ### Files Modified
 - `etc/skel/.config/chadwm/chadwm/config.def.h`
@@ -25,6 +28,7 @@
 - `etc/skel/.config/chadwm/chadwm/config.def-azerty.h`
 - `etc/skel/.config/chadwm/sxhkd/sxhkdrc`
 - `etc/skel/.config/chadwm/rofi/config.rasi`
+- `etc/skel/.config/chadwm/chadwm/config.def.h`, `etc/skel/.config/chadwm/keybindings.txt`
 
 ## 2026.12.05
 
