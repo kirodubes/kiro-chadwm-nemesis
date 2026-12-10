@@ -9,12 +9,17 @@
 - **Ctrl+Alt+H opens the new Kiro TWM Tweak Tool**: resolution, wallpaper, colour theme, bar colours, gap and
   border (it rebuilds chadwm for you). Listed in all three keybindings files. The package now depends on
   `kiro-twm-tweak-tool`.
+- **The bar shows its status again** (clock, CPU, memory) when chadwm was installed with ATT: the package now
+  depends on `dash`, which `bar.sh` and the bar themes run with.
   Kept in step with production kiro-chadwm (same change, same day).
 
 ### Technical Details
 - `run.sh`: `sh -c '[ -d /run/archiso/bootmnt ] && calamares_polkit -d -style kvantum' &`. The bootmnt folder exists
   only in the live session, so on an installed system the line does nothing; nothing has to remove it after the
   install. It runs after the polkit agent, because `calamares_polkit` asks for the password through pkexec.
+- `dash` dependency: `bar.sh` and `bar_themes/*` start with `#!/bin/dash`; without dash the bar script never runs
+  and the bar shows only `chadwm-6.5` (seen on a VM where chadwm came from ATT). Added in the recipe
+  (`~/KIRO-PKG-BUILD-APPS/kiro-chadwm*/PKGBUILD`).
 
 ### Files Modified
 - `etc/skel/.config/chadwm/scripts/run.sh`
