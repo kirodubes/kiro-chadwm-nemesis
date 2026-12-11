@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.11
+
+### What Changed
+- Media keys (play/next/previous) need `playerctl`; the package recipe now depends on it (brightnessctl was already there).
+- Mirrored from kiro-chadwm (same change, same day).
+
+### Technical Details
+- Recipe (KIRO-PKG-BUILD-APPS) only: `'playerctl'` added to depends. Found while checking every X11 TWM after the kiro-awesome media-key fix.
+
+### Files Modified
+- none in this repo (recipe `KIRO-PKG-BUILD-APPS/kiro-chadwm/PKGBUILD`)
+
 ## 2026.12.10
 
 ### What Changed
